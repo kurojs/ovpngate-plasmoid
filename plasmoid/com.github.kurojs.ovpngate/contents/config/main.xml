@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="backendPath" type="String">
+      <label>Path to ovpngate-ctl; empty means ~/.local/bin/ovpngate-ctl, then PATH</label>
+      <default></default>
+    </entry>
+    <entry name="activePollSeconds" type="Int">
+      <default>2</default>
+      <min>1</min>
+      <max>30</max>
+    </entry>
+    <entry name="idlePollSeconds" type="Int">
+      <default>5</default>
+      <min>2</min>
+      <max>120</max>
+    </entry>
+    <entry name="notifyOnChange" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="filter" type="String">
+      <label>Server list filter: all, fast or fav</label>
+      <default>all</default>
+    </entry>
+    <entry name="country" type="String">
+      <label>Country filter (two-letter code); empty means all countries</label>
+      <default></default>
+    </entry>
+  </group>
+
+  <group name="Panel">
+    <entry name="iconMode" type="String">
+      <label>auto: icon only while no flag is shown; always; never</label>
+      <default>auto</default>
+    </entry>
+    <entry name="iconName" type="String">
+      <label>Icon theme name or file path; empty means network-vpn-symbolic</label>
+      <default></default>
+    </entry>
+    <entry name="iconSize" type="Int">
+      <default>16</default>
+      <min>8</min>
+      <max>64</max>
+    </entry>
+    <entry name="countryDisplay" type="String">
+      <label>flag, code, flagCode, name or none</label>
+      <default>flagCode</default>
+    </entry>
+    <entry name="showStateText" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showTunnelIpInPanel" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="showTrafficInPanel" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showUploadInPanel" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="showFlagsInPopup" type="Bool">
+      <default>true</default>
+    </entry>
+  </group>
+
+  <group name="Appearance">
+    <entry name="showBackground" type="Bool">
+      <label>Tinted background behind the panel indicator (off = minimal)</label>
+      <default>true</default>
+    </entry>
+    <entry name="backgroundOpacity" type="Int">
+      <default>10</default>
+      <min>0</min>
+      <max>100</max>
+    </entry>
+    <entry name="backgroundMargin" type="Int">
+      <label>Gap in pixels above and below the background; 0 fills the panel height</label>
+      <default>0</default>
+      <min>0</min>
+      <max>16</max>
+    </entry>
+    <entry name="cornerRadius" type="Int">
+      <default>2</default>
+      <min>0</min>
+      <max>24</max>
+    </entry>
+    <entry name="animateInPanel" type="Bool">
+      <label>Master switch for the panel animations</label>
+      <default>true</default>
+    </entry>
+    <entry name="fontFamily" type="String">
+      <default></default>
+    </entry>
+    <entry name="fontSize" type="Int">
+      <label>Panel text size in points; 0 follows the system</label>
+      <default>0</default>
+      <min>0</min>
+      <max>48</max>
+    </entry>
+    <entry name="secondaryFontSize" type="Int">
+      <label>Size of the secondary text (IP, traffic); 0 uses the main size</label>
+      <default>0</default>
+      <min>0</min>
+      <max>48</max>
+    </entry>
+    <entry name="fontBold" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="style" type="String">
+      <label>Per-state colors, animation and label, as JSON</label>
+      <default>{}</default>
+    </entry>
+  </group>
+</kcfg>

@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Email": "kuuro.js@gmail.com", "Name": "kuro" }],
+        "Category": "System Information",
+        "Description": "VPN Gate relays from the ovpngate TUI: animated status in the panel and a server browser in the popup",
+        "Icon": "network-vpn",
+        "Id": "com.github.kurojs.ovpngate",
+        "License": "MIT",
+        "Name": "ovpngate",
+        "Version": "0.1.0",
+        "Website": "https://github.com/kurojs/ovpngate"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
