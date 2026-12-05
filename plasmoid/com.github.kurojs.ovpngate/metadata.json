@@ -1,15 +1,21 @@
 {
     "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
-        "Authors": [{ "Email": "kuuro.js@gmail.com", "Name": "kuro" }],
+        "Authors": [
+            {
+                "Email": "kuuro.js@gmail.com",
+                "Name": "kuro"
+            }
+        ],
+        "BugReportUrl": "https://github.com/kurojs/ovpngate-plasmoid/issues",
         "Category": "System Information",
-        "Description": "VPN Gate relays from the ovpngate TUI: animated status in the panel and a server browser in the popup",
+        "Description": "Browse free VPN Gate relays and connect with OpenVPN: animated panel indicator and a server popup",
         "Icon": "network-vpn",
         "Id": "com.github.kurojs.ovpngate",
         "License": "MIT",
         "Name": "ovpngate",
-        "Version": "0.1.0",
-        "Website": "https://github.com/kurojs/ovpngate"
+        "Version": "1.0.0",
+        "Website": "https://github.com/kurojs/ovpngate-plasmoid"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }

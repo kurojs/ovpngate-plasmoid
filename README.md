@@ -8,11 +8,26 @@ A Plasma 6 widget to browse free [VPN Gate](https://www.vpngate.net) relays and 
 
 ## Requirements
 
-- KDE Plasma 6
+- KDE Plasma 6 (developed and tested on 6.8)
 - `openvpn` and `polkit` (the widget asks for authorization with the standard system dialog)
-- Go 1.22 or newer, only to build the small backend during install
+- Linux, x86_64 or aarch64
 
 ## Install
+
+The widget has two parts: the widget itself, and a small helper program, `ovpngate-ctl`, that talks to OpenVPN. Install both.
+
+### From the KDE Store (or a downloaded `.plasmoid`)
+
+1. Right-click the panel, choose *Add Widgets*, then *Get New Widgets* and search for **ovpngate**. Or download `ovpngate-<version>.plasmoid` from the [releases](https://github.com/kurojs/ovpngate-plasmoid/releases) and use *Install Widget From Local File*.
+2. Install the helper:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/kurojs/ovpngate-plasmoid/main/install-backend.sh | sh
+   ```
+
+   It downloads a prebuilt binary and checks it against the release's SHA-256 checksums. If you add the widget before this step, it shows the same command with a button to copy it.
+
+### From source
 
 ```bash
 git clone https://github.com/kurojs/ovpngate-plasmoid
@@ -20,10 +35,9 @@ cd ovpngate-plasmoid
 ./install.sh
 ```
 
-Then right-click your panel, choose *Add Widgets* and search for **ovpngate**.
-If the widget was already on your panel, reload it with `systemctl --user restart plasma-plasmashell`.
+This builds the helper (Go 1.22 or newer) and installs the widget. `./install.sh --link` symlinks the widget so you can edit the QML in place, and `./install.sh --uninstall` removes everything.
 
-To remove it: `./install.sh --uninstall`. For development, `./install.sh --link` symlinks the widget so you can edit the QML in place.
+Then add **ovpngate** to your panel. If it was already there, reload it with `systemctl --user restart plasma-plasmashell`.
 
 ### Optional: a nicer authorization prompt
 
@@ -46,27 +60,42 @@ Right-click the widget and choose *Configure*.
 - **Panel**: icon (always, only when no flag is shown, never; any theme icon or an SVG/PNG path; size), country as flag, flag and code, code, name or nothing, state text, tunnel IP, download and upload speed, flags in the server list.
 - **Appearance**: colored background on or off (off is the minimal look), its strength, gap and corner radius, panel font, size and weight, and a master switch for animations. Per state (disconnected, connecting, connected, error): the text shown, the animation (none, sweep, bars that follow traffic, pulsing dot) and the colors of background, text, secondary text, icon and animation. To recolor the icon use a single-color one (names ending in `-symbolic`).
 
+## Troubleshooting
+
+**The widget says to install the helper.** Run the command shown, or set the path to `ovpngate-ctl` in *Configure → General*.
+
+**Nothing happens after pressing connect.** The authorization dialog needs a polkit agent, which a normal Plasma session already runs. Check that `pkexec true` shows a password dialog.
+
+**"openvpn not found".** Install the `openvpn` package.
+
+**It stays on "Connecting" and then fails.** VPN Gate relays are run by volunteers and many are offline or slow. Try another one; the *Fastest* tab is a good start. The popup shows the reason when OpenVPN reports one.
+
+**A tunnel is up but the widget says "started elsewhere".** It only controls connections it started. Disconnect the other one where it was started.
+
 ## How it works
 
 ```
 plasmoid/com.github.kurojs.ovpngate/   the QML widget
-cmd/ovpngate-ctl/                      backend the widget polls; prints JSON
+cmd/ovpngate-ctl/                      the helper the widget polls; prints JSON
 internal/session/                      OpenVPN sessions: pkexec launch, management socket, cleanup
 internal/openvpn/                      config sanitising, command line, log diagnostics
 internal/vpngate/  internal/servercache/  internal/favstore/
 polkit/                                optional polkit policy
 ```
 
-There is no terminal to type a sudo password into, so OpenVPN is started with `pkexec`. OpenVPN also exposes a management socket that only your user can use. It provides the live state and traffic counters, and lets the widget disconnect without a second password prompt. Session files (config, log, pid, socket) live in `$XDG_RUNTIME_DIR/ovpngate` and are removed when the connection ends.
-
-The widget only controls connections it started. A tunnel started elsewhere is shown as "Connected (started elsewhere)".
+There is no terminal to type a sudo password into, so OpenVPN is started with `pkexec`. OpenVPN also exposes a management socket that only your user can use. It provides the live state and traffic counters, and lets the widget disconnect without a second password prompt. Session files (config, log, pid, socket) live in `$XDG_RUNTIME_DIR/ovpngate` and are removed when the connection ends. See [SECURITY.md](SECURITY.md) for what this means for your system.
 
 Favorites are stored in `~/.config/ovpngate/favorites.json`. If you also use the [ovpngate](https://github.com/kurojs/ovpngate) terminal app, both share the same favorites.
 
 ## Notes
 
 - VPN Gate relays are run by volunteers. They are fine for getting around a regional block, not for anything that needs real privacy guarantees.
+- This project is not affiliated with the VPN Gate Academic Experiment Project.
 - The popup follows your system font. The font setting applies to the panel text.
+
+## Contributing
+
+Issues and pull requests are welcome. `go test ./...` runs the backend tests; `./install.sh --link` is the quickest way to iterate on the QML.
 
 ## Credits and license
 

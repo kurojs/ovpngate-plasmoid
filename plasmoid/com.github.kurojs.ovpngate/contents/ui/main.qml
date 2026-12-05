@@ -90,6 +90,9 @@ PlasmoidItem {
     readonly property int onlineCount: servers.filter(s => !s.offline).length
     readonly property int favCount: servers.filter(s => s.fav).length
 
+    readonly property string installCommand:
+        "curl -fsSL https://raw.githubusercontent.com/kurojs/ovpngate-plasmoid/main/install-backend.sh | sh"
+
     // `c` is resolved by the shell: the configured path, else ~/.local/bin, else PATH.
     readonly property string ctlPrefix: Plasmoid.configuration.backendPath.trim() !== ""
         ? Logic.shellQuote(Plasmoid.configuration.backendPath.trim())
@@ -627,13 +630,28 @@ PlasmoidItem {
                   + i18n("updated %1", new Date(root.serversFetchedAt).toLocaleTimeString(Qt.locale(), Locale.ShortFormat))
         }
 
+        // Lets the placeholder's button copy the install command.
+        TextEdit {
+            id: clipboardHelper
+            visible: false
+        }
+
         PlasmaExtras.PlaceholderMessage {
             anchors.centerIn: parent
             width: parent.width - Kirigami.Units.gridUnit * 2
             visible: root.backendMissing
-            iconName: "dialog-error"
-            text: i18n("The ovpngate backend was not found")
-            explanation: i18n("Run plasmoid/install.sh from the ovpngate repository, or set the path to ovpngate-ctl in the widget settings.")
+            iconName: "dialog-information"
+            text: i18n("One more step: install the helper")
+            explanation: i18n("ovpngate needs a small helper program (ovpngate-ctl) to talk to OpenVPN. Run this in a terminal, then this message goes away on its own:\n\n%1\n\nOr set its path in the widget settings.", root.installCommand)
+            helpfulAction: Kirigami.Action {
+                icon.name: "edit-copy"
+                text: i18n("Copy the command")
+                onTriggered: {
+                    clipboardHelper.text = root.installCommand
+                    clipboardHelper.selectAll()
+                    clipboardHelper.copy()
+                }
+            }
         }
 
         ColumnLayout {
