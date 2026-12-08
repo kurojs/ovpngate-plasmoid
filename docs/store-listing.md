@@ -11,7 +11,7 @@ The text and files for the store page at store.kde.org. Keep this in sync with t
 | Source code / website | https://github.com/kurojs/ovpngate-plasmoid |
 | Tags | plasma6, vpn, openvpn, vpngate, network, panel |
 | File to upload | `ovpngate-<version>.plasmoid` from the GitHub release (or `scripts/package-widget.sh`) |
-| Screenshots | the panel states, the popup while connected and the server list |
+| Screenshots | the panel states, the popup while connected and the server list; `docs/screenshots/` has the popup and the Appearance settings |
 
 ## Summary
 
