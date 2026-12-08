@@ -6,6 +6,21 @@ A Plasma 6 widget to browse free [VPN Gate](https://www.vpngate.net) relays and 
 - **Popup.** The current connection (uptime, live speed, totals) and a server browser: search, country filter, All / Fastest / Favorites, star and connect buttons.
 - **Yours to style.** Colors, animation and text per state, the font, the icon and the flags are all configurable.
 
+## Screenshots
+
+<div align="center">
+  <table>
+    <tr>
+      <td><img src="https://i.imgur.com/oEi8uUh.png" width="320" alt="ovpngate popup with the server list"/></td>
+      <td><img src="https://i.imgur.com/aK3ukfM.png" width="560" alt="ovpngate Appearance settings"/></td>
+    </tr>
+    <tr>
+      <td align="center"><em>The panel indicator (disconnected) and the popup: search, country filter, All / Fastest / Favorites, and a star and connect button per server</em></td>
+      <td align="center"><em>Appearance settings: panel background, font, animations and colors per state</em></td>
+    </tr>
+  </table>
+</div>
+
 ## Requirements
 
 - KDE Plasma 6 (developed and tested on 6.8)
